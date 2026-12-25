@@ -101,7 +101,17 @@ The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
 
 The switch has four legs, joined in pairs. Use two that connect only while it is pressed.
 
-The radio uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them.
+The radio uses D1 to D5 and D8 to D10, so leave those free.
+
+Do these steps in this order, before you wire anything else:
+
+1. Solder the battery lead to the BAT pads. They are under the XIAO, and the radio board covers them later.
+2. **Cut the XIAO's D0 pin** flush with its black strip, so that it cannot enter the radio board. D0 is the first pin on the left with the USB socket at the top. If the strip is not soldered yet, pull that one pin out of it instead.
+3. Join the two boards.
+4. Check D0 with a meter, with no battery and no USB. There must not be about 10 kΩ between D0 and 3V3. If there is, the pin still touches the radio board.
+5. Solder the wire for the switch and the capacitor to D0 on the XIAO itself.
+
+The cut is there because the radio board has its own small button on D0, and a 10 kΩ resistor from D0 to 3V3. Without the cut, that button would also send calls, and a call button that is held down or stuck would use about 8 mAh a day more. This comes from Seeed's board files and has not been measured. The firmware turns on the XIAO's own pull-up for D0, also in sleep, so no resistor is needed.
 
 ## Loading the firmware
 
