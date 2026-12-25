@@ -6,7 +6,7 @@ A large button for a bedside, a sickroom or a workshop. One press tells the rest
 |---|---|
 | ![The call button in its cradle, with a large orange button and a small green light](docs/images/call_button.png) | ![The call button lifted out of its cradle](docs/images/lift_out.png) |
 
-The case is 73 × 42 × 30 mm, or 100 × 47 mm on the table with its cradle.
+The case is 73 × 42 × 32 mm, or 100 × 47 mm on the table with its cradle.
 
 > [!CAUTION]
 > **This is a convenience, not an emergency or medical device.** A radio message can be lost, the battery can run out, and nobody may be looking. Never make it the only way for somebody to get help. Keep a telephone or a certified alarm within reach.
@@ -41,7 +41,7 @@ flowchart LR
 
 ![Exploded view of the call button with every part named](docs/images/exploded.png)
 
-The pictures are drawn from the 3D model. Small details on the bought boards are simplified.
+The pictures are drawn from the 3D model, with the [circuit board](#circuit-board) in it. You can also [wire it by hand](#wiring): the case takes both. Small details on the bought boards are simplified.
 
 ## Parts and cost
 
@@ -64,6 +64,8 @@ One button costs about **₹1,930** in parts, plus about ₹180 for the case and
 
 No Indian shop with this exact cell in stock is confirmed yet. Any protected 3.7 V LiPo cell up to 35 × 30 × 10 mm fits. The common 503035 (500 mAh) works too, for roughly half the time.
 
+With the [circuit board](#circuit-board), its small parts replace the resistors, the capacitor and the JST plug above, and two M2 × 5 mm screws hold it. The table does not count the board itself. Its price depends on the maker and on how many you order.
+
 You also need a soldering iron, a meter, a USB-C cable and a USB charger.
 
 ## Printing
@@ -75,15 +77,20 @@ The STL files in [`hardware/stl`](hardware/stl) are already turned the right way
 
 | File | What it is |
 |---|---|
-| `tub.stl` | The case |
-| `lid.stl` | The lid, with the hole for the button and four posts below |
+| `tub.stl` | The case, with posts for the circuit board |
+| `lid.stl` | The lid, with the hole for the button, four posts and the seat for the buzzer below |
 | `cap.stl` | The large button |
 | `bridge.stl` | Holds the switch under the button |
 | `cradle.stl` | Stays on the table or the wall |
 
 Print one of each in PETG, with a 0.4 mm nozzle, 0.2 mm layers and 4 walls. The bridge should be solid (100% infill), and the button looks better with 0.16 mm layers. Another color for the button makes it easier to find.
 
+> [!WARNING]
+> The case and the lid changed on 25 December 2026, to make room for the circuit board: the case is 2 mm taller, and the buzzer sits in the lid. Do not mix them with older prints of each other.
+
 ## Wiring
+
+This is the way to build it without the circuit board.
 
 The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
 
@@ -113,6 +120,48 @@ Do these steps in this order, before you wire anything else:
 
 The cut is there because the radio board has its own small button on D0, and a 10 kΩ resistor from D0 to 3V3. Without the cut, that button would also send calls, and a call button that is held down or stuck would use about 8 mAh a day more. This comes from Seeed's board files and has not been measured. The firmware turns on the XIAO's own pull-up for D0, also in sleep, so no resistor is needed.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. The switch, the buzzer and the light stay in the lid, each on two wires.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+| In [`hardware/pcb`](hardware/pcb) | For |
+|---|---|
+| `call_button.kicad_pro`, `.kicad_sch`, `.kicad_pcb` | Changing it in KiCad 9 |
+| [`fabrication/call_button_gerbers.zip`](hardware/pcb/fabrication/call_button_gerbers.zip) | The board maker |
+| [`call_button_parts_list.csv`](hardware/pcb/fabrication/call_button_parts_list.csv), [`call_button_placement.csv`](hardware/pcb/fabrication/call_button_placement.csv) | Having the small parts fitted. Shop part numbers are left empty: whoever orders chooses and checks them |
+| [`call_button_schematic.pdf`](hardware/pcb/fabrication/call_button_schematic.pdf), [`call_button_assembly_drawing.pdf`](hardware/pcb/fabrication/call_button_assembly_drawing.pdf) | Building and reviewing |
+| `call_button.step` | The board in 3D |
+
+**To order it:** 36 × 37.2 mm, 2 layers, 1.6 mm thick, lead-free finish. Measure a radio kit first. The height of the LoRa board's sockets (8.5 mm) is assumed, and there is about 0.7 mm of air between that board's pins and the buzzer above.
+
+| On the board | What goes there |
+|---|---|
+| BATTERY | The cell, on a JST **PH** plug (2.0 mm). Plus and minus are marked |
+| SWITCH | Two wires from the switch, either way round |
+| BUZZER | Two wires from the buzzer, either way round |
+| LIGHT | The LED: + to its long leg, − to its short leg |
+
+**What is different from the hand wiring**
+
+- D0 is not joined to the LoRa board here, so **do not cut the XIAO's pin**. Never plug the LoRa board onto the XIAO itself when you use this board.
+- A transistor (Q1) keeps a reversed battery away from the XIAO. Check the polarity with a meter all the same.
+
+**Build it in this order**
+
+1. Solder the small parts, or have the board maker do it. The ones under the radio boards can't be reached later. Then solder the battery socket.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Plus and minus are marked on the XIAO and on the board. Put the XIAO on, with the two wires through the two inner holes. Check that they touch nothing else, solder the 14 pins and then the wires, and cut them to 2 mm or less.
+3. Solder two 1 × 7 pin rows for the LoRa board. Plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. Solder the six wires for the switch, the buzzer and the light, about 8 cm long. All soldering is done before the battery goes into the case.
+5. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+6. Give it power from USB only, and load the program. Then unplug USB, check the battery's polarity with a meter, and plug the battery in.
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio.**
@@ -131,21 +180,25 @@ The light on the XIAO blinks green once when the radio works, and red five times
 
 Test everything on the table first: press the switch, and listen for the beep and then the two rising tones.
 
-![The lid raised above the case, with the battery on the left and the radio on the right](docs/images/inside.png)
+![The lid raised above the case, with the battery on the left and the circuit board on the right](docs/images/inside.png)
 
 1. Bend the switch's legs out sideways and solder a wire to each of the two you use. Bring the wires down through the bridge's slots and insulate them. Nothing sharp may point down at the battery.
 2. Lay the lid upside down. Put the button into its hole from below, so that its rim stays inside.
 3. Set the switch on the bridge, between the two small ribs, with its stem in the button's square hole. Screw the bridge to the four posts. The button should click wherever you press it, and come back up.
 4. Push the LED into its hole from below and fix it with a drop of glue. Bend its legs flat and insulate them.
-5. Glue the buzzer into its round seat with a ring of silicone or glue at its edge, its opening on the sound hole.
-6. Stick the battery flat between the two fences with foam tape. Never press, bend or pierce it.
-7. Stick the radio stack beside it with foam tape, USB-C socket in the opening. Try a cable before you fix it.
-8. Lay the antenna flat along the long front wall, away from the battery.
+5. Glue the buzzer into its round seat below the lid with a ring of silicone or glue at its edge, its opening on the sound hole. Bend its legs flat and insulate them.
+6. Fit the electronics, USB-C socket in the opening:
+   - **Circuit board:** hold its battery side up a little, push the other edge under the two small hooks at the end wall, and lower it onto its posts. Fix it with two M2 × 5 mm screws. Longer ones can come through the floor.
+   - **Wired by hand:** stick the radio stack to the floor with foam tape, behind the two hooks, on the side of the USB opening.
+
+   Try a cable now.
+7. Stick the battery flat on the floor at the other end with foam tape, its 35 mm side across the case and its wires at the side. The low fence keeps it off the board. Never press, bend or pierce it.
+8. Stick the antenna flat on the long front wall, above the level of the battery and clear of the bridge.
 9. Plug in the battery and close the lid with the four side screws. Check that no wire is caught between the bridge and the battery.
 
 ![Cut through the middle, from the button down to the battery](docs/images/section.png)
 
-The button rests on the switch and is held in by its rim. Pressed at one side, it tips on the other side of the rim and still works the switch. About 4 mm of air stays between the bridge and the battery.
+The button rests on the switch and is held in by its rim. Pressed at one side, it tips on the other side of the rim and still works the switch. About 4 mm of air stays between the bridge's screws and the battery, so that the cell has room to swell a little with age.
 
 ## Using it
 
@@ -232,14 +285,14 @@ With each call the button asks the network for an answer, and plays the two risi
 
 ## To make this a product
 
-**Untested so far:** the print and its snap fit, the feel and force of the button and how it works when pressed at its edge, the wiring, the radio range, the loudness, the battery life, and years of use.
+**Untested so far:** the print and its snap fit, the feel and force of the button and how it works when pressed at its edge, the wiring, the circuit board, the radio range, the loudness, the battery life, and years of use.
 
 **What to improve**
 
 - Try it with the people it is for: weak or shaking hands, poor sight, poor hearing.
 - An answer from a person: a key on the receiver that says "I am coming" and lights the button up.
 - A sign of low battery on the button itself.
-- One circuit board with the radio module, switch, light and charger, a battery with a temperature sensor, and a measured sleep current. Waking on the press, in place of looking ten times a second, saves some more.
+- One board with its own certified radio module, switch, light and charger, in place of the bought radio boards. A battery with a temperature sensor, and a measured sleep current. Waking on the press, in place of looking ten times a second, saves some more.
 - A sealed case that can be wiped clean, with a soft button molded in, and a version on a cord or a wristband.
 - A different key in each unit, set at the factory, encryption on the home link, and software updates by radio or Bluetooth.
 
@@ -259,10 +312,10 @@ With each call the button asks the network for an answer, and plays the two risi
 |---|---|
 | [`firmware/call_button`](firmware/call_button) | The program. `call_button.ino` and `call_logic.h` are about the button. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model |
+| [`hardware`](hardware) | STL, 3MF and STEP files, the source of the 3D model, and the [circuit board](hardware/pcb) |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 
 ## License
 
-[MIT](LICENSE). The program uses [RadioLib](https://github.com/jgromes/RadioLib), which has the MIT license too.
+[MIT](LICENSE). The program uses [RadioLib](https://github.com/jgromes/RadioLib), which has the MIT license too. The 3D shapes of the standard parts in `hardware/pcb/call_button.step` come from KiCad's library (CC BY-SA 4.0, with an exception for designs that use them).

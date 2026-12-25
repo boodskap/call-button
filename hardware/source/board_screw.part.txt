@@ -1,0 +1,12 @@
+partdown 3
+part "Board screw" {
+  bought
+  designation "M2 x 5 mm pan head screw, self-tapping"
+  material "304 stainless"
+  color "#c9ccd1"
+  sketch head_plan on xy { head = circle(d: 3.8 mm) }
+  head = extrude(head_plan, 1.5 mm)
+  sketch shank_plan on xy { shank = circle(d: 1.9 mm) }
+  shank = extrude(shank_plan, 5 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -2,44 +2,205 @@
  "model": "model.json",
  "out": "docs/images",
  "looks": {
-  "cradle": "blue", "cap": "orange", "bridge": "teal", "switch": "dark", "led": "green",
-  "battery": "lipo", "radio": "xiao_radio", "buzzer": "black",
-  "side_screws": "steel", "back_side_screws": "steel", "bridge_screws": "steel"
+  "cradle": "blue",
+  "cap": "orange",
+  "bridge": "teal",
+  "switch": "dark",
+  "led": "green",
+  "battery": "lipo",
+  "buzzer": "black",
+  "side_screws": "steel",
+  "back_side_screws": "steel",
+  "bridge_screws": "steel",
+  "board": "pcb",
+  "battery_socket": "cream",
+  "xiao": "dark",
+  "lora": "black",
+  "board_screws": "steel"
  },
  "cutaway": {
-  "cut": ["cradle", "tub", "lid", "cap", "bridge"],
-  "hide": ["side_screws", "bridge_screws"],
-  "plane": {"axis": "y", "at": 0, "remove": "-"},
-  "view": [0.15, -1, 0.4],
+  "cut": [
+   "cradle",
+   "tub",
+   "lid",
+   "cap",
+   "bridge"
+  ],
+  "hide": [
+   "side_screws",
+   "bridge_screws",
+   "board_screws"
+  ],
+  "plane": {
+   "axis": "y",
+   "at": 0,
+   "remove": "-"
+  },
+  "view": [
+   0.15,
+   -1,
+   0.4
+  ],
   "scene": [
-   {"name": "table", "box": [136, 84, 6], "at": [0, 0, -3], "look": "wood"}
+   {
+    "name": "table",
+    "box": [
+     136,
+     84,
+     6
+    ],
+    "at": [
+     0,
+     0,
+     -3
+    ],
+    "look": "wood"
+   }
   ],
   "labels": {
-   "cap": ["Call button", "one press calls"],
-   "led": ["Green light", "the call was received", "r"],
-   "switch": ["Push switch", "clicks under the button", "l"],
-   "bridge": ["Bridge", "holds the switch", "l"],
-   "battery": ["LiPo battery", "charges by USB", "l"],
-   "radio": ["XIAO + LoRa radio", "sends the call", "r"],
-   "cradle": ["Cradle", "on a table or wall", "r"],
-   "table": ["Bedside table", "within easy reach", "l"]
+   "cap": [
+    "Call button",
+    "one press calls"
+   ],
+   "led": [
+    "Green light",
+    "the call was received",
+    "r"
+   ],
+   "switch": [
+    "Push switch",
+    "clicks under the button",
+    "l"
+   ],
+   "bridge": [
+    "Bridge",
+    "holds the switch",
+    "l"
+   ],
+   "battery": [
+    "LiPo battery",
+    "charges by USB",
+    "l"
+   ],
+   "cradle": [
+    "Cradle",
+    "on a table or wall",
+    "r"
+   ],
+   "table": [
+    "Bedside table",
+    "within easy reach",
+    "l"
+   ],
+   "lora": [
+    "Circuit board + LoRa",
+    "sends the call",
+    "r"
+   ]
   }
  },
  "exploded": {
-  "rows": [["lid", "led"], "cap", "switch", "bridge", "bridge_screws", ["radio", "battery", "buzzer"], ["side_screws", "tub", "back_side_screws"], "cradle"],
+  "rows": [
+   [
+    "lid",
+    "led"
+   ],
+   [
+    "cap",
+    "buzzer"
+   ],
+   "switch",
+   "bridge",
+   "bridge_screws",
+   [
+    "xiao",
+    "lora",
+    "battery_socket"
+   ],
+   [
+    "board_screws"
+   ],
+   [
+    "battery",
+    "board"
+   ],
+   [
+    "side_screws",
+    "tub",
+    "back_side_screws"
+   ],
+   "cradle"
+  ],
   "labels": {
-   "led": ["Green LED", "3 mm"],
-   "lid": ["Lid", "printed", "l"],
-   "cap": ["Call button", "printed, goes in from below"],
-   "switch": ["Push switch", "12 × 12 × 7.3 mm"],
-   "bridge": ["Bridge", "printed"],
-   "bridge_screws": ["Bridge screws", "M2.5 × 8 mm, 4 pieces"],
-   "battery": ["LiPo battery", "103035, 1000 mAh, protected", "l"],
-   "radio": ["XIAO nRF52840 + LoRa", "Wio-SX1262, 865 MHz", "r"],
-   "buzzer": ["Piezo buzzer", "PS1240", "r"],
-   "tub": ["Case", "printed"],
-   "side_screws": ["Lid screws", "M2.5 × 8 mm, 4 pieces", "l"],
-   "cradle": ["Cradle", "printed"]
+   "led": [
+    "Green LED",
+    "3 mm"
+   ],
+   "lid": [
+    "Lid",
+    "printed",
+    "l"
+   ],
+   "cap": [
+    "Call button",
+    "printed",
+    "l"
+   ],
+   "switch": [
+    "Push switch",
+    "12 × 12 × 7.3 mm"
+   ],
+   "bridge": [
+    "Bridge",
+    "printed"
+   ],
+   "bridge_screws": [
+    "Bridge screws",
+    "M2.5 × 8 mm, 4 pieces"
+   ],
+   "battery": [
+    "LiPo battery",
+    "103035, 1000 mAh, protected",
+    "l"
+   ],
+   "buzzer": [
+    "Piezo buzzer",
+    "PS1240, glued in the lid",
+    "r"
+   ],
+   "tub": [
+    "Case",
+    "printed"
+   ],
+   "side_screws": [
+    "Lid screws",
+    "M2.5 × 8 mm, 4 pieces",
+    "l"
+   ],
+   "cradle": [
+    "Cradle",
+    "printed"
+   ],
+   "xiao": [
+    "XIAO nRF52840",
+    "from the Seeed kit",
+    "r"
+   ],
+   "lora": [
+    "LoRa radio board",
+    "Wio-SX1262, 865 MHz",
+    "l"
+   ],
+   "board": [
+    "Circuit board",
+    "hardware/pcb",
+    "r"
+   ],
+   "board_screws": [
+    "Board screws",
+    "M2 × 5 mm, 2 pieces",
+    "r"
+   ]
   }
  }
 }

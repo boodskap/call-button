@@ -43,6 +43,11 @@ part "Lid" {
   // The button comes through here, and its rim stays below
   sketch button_plan on xy(low + thick) { opening = circle(d: hole_d, center: [mid, 0]) }
   opening = cut(button_plan, depth: thick)
+  // Seat for the buzzer below the lid, and its sound hole
+  sketch buzzer_plan on xy(low + 0.8 mm) { seat = circle(d: 12.8 mm, center: [16 mm, 10 mm]) }
+  buzzer_seat = cut(buzzer_plan, depth: 0.8 mm)
+  sketch sound_plan on xy(low + thick) { sound = circle(d: 2.5 mm, center: [16 mm, 10 mm]) }
+  sound_hole = cut(sound_plan, depth: thick)
   // Light that says the call was received
   sketch light_plan on xy(low + thick) { light = circle(d: 3.2 mm, center: [23 mm, 5 mm]) }
   light_hole = cut(light_plan, depth: thick)
@@ -50,6 +55,7 @@ part "Lid" {
   sketch tick_plan on xy(low + thick) { tick = stroke([[19.5 mm, -4 mm], [22 mm, -7 mm], [27 mm, -1 mm]], width: 1.4 mm) }
   tick = cut(tick_plan, depth: 0.6 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame buzzer_at = place(origin: [16 mm, 10 mm, low + 0.8 mm], z: [0, 0, -1])
   frame led_at = place(origin: [23 mm, 5 mm, low], z: [0, 0, 1])
   frame print_bed = place(plate.top, at: [30 mm, 0])
 }

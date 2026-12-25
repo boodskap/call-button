@@ -1,0 +1,12 @@
+partdown 3
+part "Battery socket" {
+  bought
+  designation "JST PH socket, 2 pins, B2B-PH-K-S"
+  mass 0.3 g
+  color "#e8e6df"
+  sketch plan on xy { outline = rect(5.9 mm, 4.5 mm) }
+  body = extrude(plan, 6 mm)
+  sketch well_plan on body.top { well = rect(4.7 mm, 3.3 mm) }
+  well = cut(well_plan, depth: 4 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

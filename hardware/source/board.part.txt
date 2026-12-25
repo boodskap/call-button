@@ -1,0 +1,17 @@
+partdown 3
+part "Circuit board" {
+  bought
+  designation "Call button board, hardware/pcb, 36 x 37.2 x 1.6 mm"
+  mass 4 g
+  color "#1f5a3c"
+  // Outline and holes from hardware/pcb/board.py. The small parts are left out
+  sketch plan on xy { outline = rect(36 mm, 37.2 mm, center: [16.2 mm, 0], corner: 2 mm) }
+  body = extrude(plan, 1.6 mm)
+  screws = hole(body.top, at: [[1.2 mm, 15.6 mm, 1.6 mm], [1.2 mm, -15.6 mm, 1.6 mm]], d: 2.2 mm)
+  wire_holes = hole(body.top, at: [[0.4 mm, 10.2 mm, 1.6 mm], [0.4 mm, 7.66 mm, 1.6 mm], [0.4 mm, 4.4 mm, 1.6 mm], [0.4 mm, 1.86 mm, 1.6 mm], [0.4 mm, -1.4 mm, 1.6 mm], [0.4 mm, -3.94 mm, 1.6 mm]], d: 1 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame screw_places = axis(screws, at: body.top)
+  frame socket_at = place(origin: [3 mm, -9.15 mm, 1.6 mm], z: [0, 0, 1])
+  frame xiao_at = place(origin: [22.3 mm, 9.3 mm, 1.6 mm], z: [0, 0, 1])
+  frame lora_at = place(origin: [22.3 mm, -9.3 mm, 1.6 mm], z: [0, 0, 1])
+}

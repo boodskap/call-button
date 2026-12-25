@@ -1,0 +1,5 @@
+{
+ "case": "../call_button.step",
+ "z": 5.0,
+ "ignore": ["Circuit board", "XIAO nRF52840", "LoRa radio board", "Battery socket", "Board screw"]
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "XIAO nRF52840" {
+  bought
+  designation "Seeed XIAO nRF52840, from the kit with the Wio-SX1262"
+  mass 3 g
+  color "#1b1f26"
+  // Outline from Seeed's board files, heights estimated. USB socket toward +x
+  sketch rows_plan on xy {
+    a = rect(17.7 mm, 2.5 mm, center: [0, 7.62 mm])
+    b = rect(17.7 mm, 2.5 mm, center: [0, -7.62 mm])
+  }
+  rows = extrude(rows_plan, 2.54 mm)
+  sketch plan on xy(2.54 mm) { outline = rect(21 mm, 17.8 mm, corner: 2 mm) }
+  plate = extrude(plan, 1.2 mm)
+  sketch usb_plan on xy(3.74 mm) { usb = rect(7.3 mm, 8.9 mm, center: [8.2 mm, 0]) }
+  usb = extrude(usb_plan, 3.2 mm)
+  sketch shield_plan on xy(3.74 mm) { shield = rect(10.4 mm, 12.2 mm, center: [-1.4 mm, 0], corner: 0.6 mm) }
+  shield = extrude(shield_plan, 1.6 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

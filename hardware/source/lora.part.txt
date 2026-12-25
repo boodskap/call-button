@@ -1,0 +1,19 @@
+partdown 3
+part "LoRa radio board" {
+  bought
+  designation "Wio-SX1262 for XIAO, from the kit, face down on two 1x7 pin rows"
+  mass 5 g
+  color "#1b1f26"
+  // Outline from Seeed's board files, heights estimated
+  sketch rows_plan on xy {
+    a = rect(17.8 mm, 2.5 mm, center: [0, 7.62 mm])
+    b = rect(17.8 mm, 2.5 mm, center: [0, -7.62 mm])
+  }
+  rows = extrude(rows_plan, 11.04 mm)
+  sketch plan on xy(11.04 mm) { outline = rect(21.5 mm, 17.9 mm, corner: 2 mm) }
+  plate = extrude(plan, 1.2 mm)
+  // The solder side's pin ends
+  sketch pins_plan on xy(12.24 mm) { pins = repeat(rect(0.6 mm, 0.6 mm), at: [[-7.62 mm, 7.62 mm], [-5.08 mm, 7.62 mm], [-2.54 mm, 7.62 mm], [0, 7.62 mm], [2.54 mm, 7.62 mm], [5.08 mm, 7.62 mm], [7.62 mm, 7.62 mm], [-7.62 mm, -7.62 mm], [-5.08 mm, -7.62 mm], [-2.54 mm, -7.62 mm], [0, -7.62 mm], [2.54 mm, -7.62 mm], [5.08 mm, -7.62 mm], [7.62 mm, -7.62 mm]]) }
+  pins = extrude(pins_plan, 1.8 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
