@@ -1,0 +1,23 @@
+partdown 3
+part "Call button cap" {
+  material "PETG"
+  color "#d9773f"
+  made by print(walls: 4, infill: 40, layer: 0.16 mm)
+  or made by print(walls: 4, infill: 40, layer: 0.16 mm), material "ASA"
+  param d = 30 mm in 20..30 mm "Diameter"
+  // rough: the usual square stem of a 12 x 12 x 7.3 mm switch. Measure yours.
+  param stem = 4 mm in 3..5 mm "Hole for the switch's square stem"
+  // Rim that stays under the lid. Pressed at its edge, the cap tips on the far side of it
+  sketch rim_plan on xy { rim = circle(d: d + 3.4 mm) }
+  rim = extrude(rim_plan, 1.4 mm)
+  sketch knob_plan on xy { knob = circle(d: d) }
+  knob = extrude(knob_plan, 7 mm)
+  soft = fillet(edges(knob.top, knob.sides), 1.6 mm)
+  sketch socket_plan on rim.bottom { socket = rect(stem, stem) }
+  socket = cut(socket_plan, depth: 2.5 mm)
+  // Sunk word, large enough to feel
+  sketch word_plan on knob.top { word = text("CALL", height: 7 mm, font: bold, at: [0, -3.5 mm], align: center) }
+  word = cut(word_plan, depth: 0.6 mm)
+  frame foot = place(origin: [0, 0, 2.5 mm], z: [0, 0, 1])
+  frame print_bed = place(rim.bottom, at: [10 mm, 0])
+}

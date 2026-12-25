@@ -1,0 +1,35 @@
+partdown 3
+assembly "Call button" {
+  use cradle = part("cradle.part")
+  use tub = part("tub.part")
+  use lid = part("lid.part")
+  use bridge = part("bridge.part")
+  use cap = part("cap.part")
+  use switch = part("switch.part")
+  use led = part("led.part")
+  use battery = part("battery.part")
+  use radio = part("radio.part")
+  use buzzer = part("buzzer.part")
+  use side_screws = part("side_screw.part", copies: 2)
+  use back_side_screws = part("side_screw.part", copies: 2)
+  use bridge_screws = part("side_screw.part", copies: 4)
+
+  // The button lifts straight out of its cradle to be charged
+  joint snap = prismatic(cradle.home, tub.home, same_way: true, limit: 0..45 mm, at: 0 mm)
+  joint lid_on = prismatic(tub.home, lid.home, same_way: true, limit: 0..60 mm, at: 0 mm)
+  joint bridge_on = fixed(lid.home, bridge.home, same_way: true)
+  joint switch_on = fixed(bridge.switch_seat, switch.foot, same_way: true)
+  joint press = prismatic(switch.tip, cap.foot, same_way: true, limit: -0.3..0 mm, at: 0 mm)
+  joint led_on = fixed(lid.led_at, led.collar, same_way: true)
+
+  joint battery_in = fixed(tub.battery_at, battery.foot)
+  joint radio_in = fixed(tub.radio_at, radio.foot)
+  joint buzzer_in = fixed(tub.buzzer_at, buzzer.face)
+  joint screws_in = fixed(tub.screw_places, side_screws.seat, same_way: true)
+  joint back_screws_in = fixed(tub.screw_places_back, back_side_screws.seat, same_way: true)
+  joint bridge_screws_in = fixed(bridge.screw_places, bridge_screws.seat, same_way: true)
+
+  fit lid_threads = threaded(side_screws, lid, pitch: 0.45 mm)
+  fit back_lid_threads = threaded(back_side_screws, lid, pitch: 0.45 mm)
+  fit bridge_threads = threaded(bridge_screws, lid, pitch: 0.45 mm)
+}

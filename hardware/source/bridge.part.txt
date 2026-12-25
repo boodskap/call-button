@@ -1,0 +1,31 @@
+partdown 3
+part "Switch bridge" {
+  use tub = part("tub.part")
+  material "PETG"
+  color "#4f8a96"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "ASA"
+  let mid = -7.5 mm
+  let low = tub.rim - 8.8 mm
+  param thick = 2.4 mm in 2..3 mm "Thickness"
+  // Carries the switch over the battery, screwed to the lid's posts
+  sketch plan on xy(low) { outline = rect(31 mm, 37 mm, center: [mid, 0], corner: 3 mm) }
+  plate = extrude(plan, thick)
+  // Fences that keep the switch from turning
+  sketch fence_plan on plate.top {
+    a = rect(1.2 mm, 8 mm, center: [mid - 6.9 mm, 0])
+    b = rect(1.2 mm, 8 mm, center: [mid + 6.9 mm, 0])
+  }
+  fences = extrude(fence_plan, 1.6 mm)
+  // Ways down for the switch's four legs and their wires
+  sketch legs_plan on plate.top {
+    a = rect(8 mm, 2.8 mm, center: [mid, -6.4 mm], corner: 0.8 mm)
+    b = rect(8 mm, 2.8 mm, center: [mid, 6.4 mm], corner: 0.8 mm)
+  }
+  legs = cut(legs_plan)
+  screws = hole(plate.top, at: [[mid - 12.5 mm, 15.5 mm, low], [mid + 12.5 mm, 15.5 mm, low], [mid - 12.5 mm, -15.5 mm, low], [mid + 12.5 mm, -15.5 mm, low]], d: 2.8 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame switch_seat = place(origin: [mid, 0, low + thick], z: [0, 0, 1])
+  frame screw_places = axis(screws, at: plate.bottom)
+  frame print_bed = place(plate.bottom, at: [mid, 0])
+}

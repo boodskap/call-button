@@ -1,0 +1,55 @@
+partdown 3
+part "Lid" {
+  use tub = part("tub.part")
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "ASA"
+  let low = tub.rim
+  param thick = 2.4 mm in 2..4 mm "Thickness"
+  param hole_d = 30.8 mm in 20..31 mm "Hole for the call button"
+  // The call button's middle
+  let mid = -7.5 mm
+
+  // Flat plate, printed with its top on the bed
+  sketch plan on xy(low) { outline = rect(tub.length, tub.width, corner: 5 mm) }
+  plate = extrude(plan, thick)
+  soft = chamfer(edges(plate.top, plate.sides), 0.8 mm)
+  // Lip that drops inside the tub on three sides. The fourth is left open for the USB socket
+  sketch lip_plan on plate.bottom {
+    outer = rect(tub.length - 4.5 mm, tub.width - 4.5 mm, corner: 2.75 mm)
+    inner = rect(tub.length - 6.9 mm, tub.width - 6.9 mm, corner: 1.55 mm)
+    open_end = rect(4 mm, 26 mm, center: [tub.in_x, 0])
+    ring = outer - inner - open_end
+  }
+  lip = extrude(lip_plan, 2 mm)
+  // Blocks that the side screws bite into
+  let block_y = tub.in_y - 0.25 mm - 3 mm
+  sketch block_plan on plate.bottom { blocks = repeat(rect(6 mm, 6 mm), at: [[-26.5 mm, block_y], [26.5 mm, block_y], [26.5 mm, -block_y], [-26.5 mm, -block_y]]) }
+  blocks = extrude(block_plan, 6 mm)
+  frame f1 = place(origin: [-26.5 mm, -tub.in_y, tub.screw_z], z: [0, -1, 0])
+  frame f2 = place(origin: [26.5 mm, -tub.in_y, tub.screw_z], z: [0, -1, 0])
+  frame b1 = place(origin: [-26.5 mm, tub.in_y, tub.screw_z], z: [0, 1, 0])
+  frame b2 = place(origin: [26.5 mm, tub.in_y, tub.screw_z], z: [0, 1, 0])
+  pilot_f1 = hole(f1, at: [0, 0], d: 2.1 mm, depth: 7 mm)
+  pilot_f2 = hole(f2, at: [0, 0], d: 2.1 mm, depth: 7 mm)
+  pilot_b1 = hole(b1, at: [0, 0], d: 2.1 mm, depth: 7 mm)
+  pilot_b2 = hole(b2, at: [0, 0], d: 2.1 mm, depth: 7 mm)
+  // Four posts that carry the bridge with the switch
+  let posts_at = [[mid - 12.5 mm, 15.5 mm, 0], [mid + 12.5 mm, 15.5 mm, 0], [mid - 12.5 mm, -15.5 mm, 0], [mid + 12.5 mm, -15.5 mm, 0]]
+  sketch post_plan on xy(low - 6.4 mm) { posts = repeat(circle(d: 5.4 mm), at: [[mid - 12.5 mm, 15.5 mm], [mid + 12.5 mm, 15.5 mm], [mid - 12.5 mm, -15.5 mm], [mid + 12.5 mm, -15.5 mm]]) }
+  posts = extrude(post_plan, 6.4 mm)
+  post_pilots = hole(posts.bottom, at: posts_at, d: 2.1 mm, depth: 6.6 mm)
+  // The button comes through here, and its rim stays below
+  sketch button_plan on xy(low + thick) { opening = circle(d: hole_d, center: [mid, 0]) }
+  opening = cut(button_plan, depth: thick)
+  // Light that says the call was received
+  sketch light_plan on xy(low + thick) { light = circle(d: 3.2 mm, center: [23 mm, 5 mm]) }
+  light_hole = cut(light_plan, depth: thick)
+  // Tick beside the light, sunk so that the lid still prints flat
+  sketch tick_plan on xy(low + thick) { tick = stroke([[19.5 mm, -4 mm], [22 mm, -7 mm], [27 mm, -1 mm]], width: 1.4 mm) }
+  tick = cut(tick_plan, depth: 0.6 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame led_at = place(origin: [23 mm, 5 mm, low], z: [0, 0, 1])
+  frame print_bed = place(plate.top, at: [30 mm, 0])
+}
