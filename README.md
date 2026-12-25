@@ -35,6 +35,14 @@ flowchart LR
 > [!NOTE]
 > The two rising tones mean that the receiver or the network has the call. They do not mean that a person has seen it. The receiver shows calls but makes no sound, so set up an alert in Boodskap, or put the receiver where somebody looks.
 
+## How it fits together
+
+![Cutaway of the call button on a bedside table](docs/images/cutaway.png)
+
+![Exploded view of the call button with every part named](docs/images/exploded.png)
+
+The pictures are drawn from the 3D model. Small details on the bought boards are simplified.
+
 ## Parts and cost
 
 One button costs about **₹1,930** in parts, plus about ₹180 for the case and assembly materials, before delivery. The [receiver](https://github.com/boodskap/lora-receiver#parts-and-cost) costs about ₹3,100 and serves many sensors. Prices were seen in December 2026, and those marked "est." are estimates.
