@@ -15,8 +15,8 @@ The case is 73 × 42 × 32 mm, or 100 × 47 mm on the table with its cradle.
 > [!CAUTION]
 > **This is a convenience, not an emergency or medical device.** A radio message can be lost, the battery can run out, and nobody may be looking. Never make it the only way for somebody to get help. Keep a telephone or a certified alarm within reach.
 
-> [!IMPORTANT]
-> This is a proof of concept, meant for a company to take and develop into a finished product. The program compiles and its logic is tested on a computer, but nothing has been printed, wired or run on real boards yet. Have someone qualified check the design and the wiring before you use it.
+> [!NOTE]
+> This is an open-source prototype, shared for you to build, learn from and improve. The programs are tested on a computer, and trying them on real boards is the next step. Please review the design for your own needs and use it at your own discretion. If you build one, we'd love to hear how it goes.
 
 ## What it does
 
