@@ -8,6 +8,10 @@ A large button for a bedside, a sickroom or a workshop. One press tells the rest
 
 The case is 73 × 42 × 32 mm, or 100 × 47 mm on the table with its cradle.
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!CAUTION]
 > **This is a convenience, not an emergency or medical device.** A radio message can be lost, the battery can run out, and nobody may be looking. Never make it the only way for somebody to get help. Keep a telephone or a certified alarm within reach.
 
@@ -122,9 +126,7 @@ The cut is there because the radio board has its own small button on D0, and a 1
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#call-button).
 
 The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. The switch, the buzzer and the light stay in the lid, each on two wires.
 
