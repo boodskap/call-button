@@ -1,7 +1,7 @@
 """Call button board for its own case. x and y are the case's own (middle of the case = 0, 0)."""
 from boardkit import Board, run
-b = Board("call_button", "Call button board",
-          outline=[(-1.8, -18.6), (34.2, -18.6, 2.0), (34.2, 18.6, 2.0), (-1.8, 18.6)],
+b = Board("call_button", "Call button board", version="0.2", date="2026-12-26",
+          outline=[(-1.8, -18.6), (34.2, -18.6, 2.4), (34.2, 18.6, 2.4), (-1.8, 18.6)],
           holes=[(1.2, 15.6, 2.2), (1.2, -15.6, 2.2)],
           notes=["Pins as in call_button.ino: D0 switch to GND (pull-up inside the XIAO), D6 passive piezo buzzer, D7 green light."])
 b.core(xiao=(22.3, 9.3), wio=(22.3, -9.3), rot=-90, d0="BUTTON", d6="BUZZER", d7="LIGHT")
